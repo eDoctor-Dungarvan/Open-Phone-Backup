@@ -1,0 +1,69 @@
+THIRD-PARTY OPEN-SOURCE NOTICES & ACKNOWLEDGEMENTS
+==================================================
+
+OpenPhoneBackup is licensed under the GNU General Public License v3.0 or later
+(GPL-3.0-or-later). See the LICENSE file for the full text.
+
+We are deeply grateful to the developers and maintainers of the open-source
+projects that make OpenPhoneBackup possible:
+
+1. ExifTool — by Phil Harvey
+   Website: https://exiftool.org
+   License: Dual-licensed under the Perl Artistic License and GNU GPL v1.0+
+   Used to read original photo and video capture dates without altering files.
+
+2. pymobiledevice3 & pyiosbackup — by DoronZ and contributors
+   Website: https://github.com/doronz88/pymobiledevice3
+   License: GNU GPL v3.0 or later (GPL-3.0-or-later)
+   Used for read-only iPhone media access (AFC) and local iPhone contacts backup.
+
+3. Qt for Python (PySide6 & shiboken6) — by The Qt Company
+   Website: https://www.qt.io/qt-for-python
+   License: GNU LGPL v3.0 / GNU GPL v3.0
+   Used for the Windows desktop user interface and printable contacts PDF.
+
+4. Pillow — by Jeffrey A. Clark (Alex) and contributors
+   Website: https://python-pillow.org
+   License: HPND / MIT-CMU
+   Used for image processing during HEIC to JPG conversion.
+
+5. pillow-heif (bundling libheif and libde265) — by Alexander Piskun & Struktur AG
+   Website: https://github.com/bigcat88/pillow_heif
+   License: BSD-3-Clause (pillow-heif); GNU LGPL v3.0 (libheif, libde265)
+   Used to convert iPhone HEIC/HEIF photos into standard JPG copies.
+
+6. adbutils — by openatx
+   Website: https://github.com/openatx/adbutils
+   License: MIT License
+   Used to communicate with the Android Debug Bridge (ADB) server.
+
+7. comtypes — by Thomas Heller and contributors
+   Website: https://github.com/enthought/comtypes
+   License: MIT License
+   Used for Windows Portable Devices (WPD / MTP / PTP) COM access.
+
+8. pywin32 — by Mark Hammond and contributors
+   Website: https://github.com/mhammond/pywin32
+   License: Python Software Foundation License (PSF)
+   Used for Windows service detection and WMI USB device hints.
+
+9. vobject — by Jeffrey Harris and contributors
+   Website: https://github.com/py-vobject/vobject
+   License: Apache License 2.0
+   Used to parse vCard (.vcf) contact files.
+
+10. openpyxl — by Eric Gazoni & Charlie Clark
+    Website: https://openpyxl.readthedocs.io
+    License: MIT License
+    Used to generate contacts.xlsx spreadsheets.
+
+11. PyInstaller — by the PyInstaller Development Team
+    Website: https://pyinstaller.org
+    License: GNU GPL v2.0+ with a special bootloader exception
+    Used to package the standalone Windows release.
+
+12. Android Platform Tools (ADB) — by Google
+    Website: https://developer.android.com/tools/releases/platform-tools
+    License: AOSP Apache License 2.0 / Google Android SDK Terms
+    Not redistributed in this repository; downloaded directly from Google on
+    demand by the user through the Setup & Drivers window.

@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openphonebackup"
+version = "0.1.0"
+description = "Free, open-source Windows tool to safely back up photos, videos, and contacts from Android phones and iPhones"
+readme = "README.md"
+license = {text = "GPL-3.0-or-later"}
+authors = [{name = "e-Doctor"}]
+requires-python = ">=3.12"
+# Exact pins. requirements.lock holds the full resolved set (pip freeze).
+dependencies = [
+    "PySide6==6.12.0",
+    "comtypes==1.4.17",
+    "pywin32==312; sys_platform == 'win32'",
+    "adbutils==2.12.0",
+    "pymobiledevice3==11.49.1",
+    "Pillow==13.0.0",
+    "pillow-heif==1.8.1",
+    "vobject==0.9.9",
+    "openpyxl==3.1.5",
+]
+
+[project.urls]
+Homepage = "https://www.e-doctor.ie"
+Repository = "https://github.com/eDoctor-Dungarvan/Open-Phone-Backup"
+Issues = "https://github.com/eDoctor-Dungarvan/Open-Phone-Backup/issues"
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+openphonebackup-cli = "openphonebackup.cli:main"
+openphonebackup-spike = "openphonebackup.spike.phase0:main"
+
+[project.gui-scripts]
+openphonebackup = "openphonebackup.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests", "tests/integration"]
+addopts = "-q"

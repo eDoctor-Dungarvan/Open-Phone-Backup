@@ -1,0 +1,33 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build & packaging outputs (publish in GitHub Releases, not Git commits)
+dist/
+build/work/
+*.spec.bak
+
+# Bundled third-party binaries (ExifTool bundled at release build time; ADB downloaded on first run)
+vendor/
+
+# Python caches & packaging metadata
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local planning & hardware spike logs/samples (keep private/local)
+phone-media-backup-plan.md
+phase0-results/
+
+# IDE / OS clutter
+MediaBackup.code-workspace
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

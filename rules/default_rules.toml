@@ -1,0 +1,365 @@
+# OpenPhoneBackup classification rules.
+#
+# The owner can edit this file without code changes. Settings > Rules file can point the
+# app at a copy.
+#
+# Patterns are matched case-insensitively against the FOLDER that holds a file, relative
+# to the storage root (for example "DCIM/Camera" or
+# "Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Images/Sent").
+#   *        matches one folder name, or part of it ("org.telegram.messenger*")
+#   {name}   matches one folder name and lets "dest" use it as {name}
+#   **       matches any number of folders
+#   /**      at the end: "this folder and everything below it". Subfolders below the
+#            matched part are kept in the backup (Camera/2023/...), unless flatten = true.
+
+version = 1
+
+[settings]
+# Images smaller than this outside Camera / WhatsApp / Telegram are skipped (icons, thumbnails).
+small_image_kb = 10
+# Files with no or unknown extension are content-sniffed only inside these folders.
+media_folders = [
+    "DCIM/**", "Pictures/**", "Movies/**", "Download/**", "WhatsApp/**", "Telegram/**",
+    "Android/media/**",
+]
+# Never walked on Android (huge game data).
+prune = ["Android/obb"]
+
+[types]
+image = ["jpg", "jpeg", "jpe", "jfif", "png", "heic", "heif", "hif", "avif", "webp", "gif",
+         "bmp", "tif", "tiff", "dng", "cr2", "cr3", "nef", "arw", "orf", "rw2", "raf"]
+video = ["mp4", "m4v", "mov", "3gp", "3g2", "mkv", "webm", "avi", "mts", "m2ts", "ts", "wmv",
+         "flv"]
+audio = ["mp3", "m4a", "m4b", "aac", "ogg", "oga", "opus", "wav", "flac", "amr", "awb", "3ga",
+         "wma"]
+sidecar = ["aae", "xmp"]
+raw = ["dng", "cr2", "cr3", "nef", "arw", "orf", "rw2", "raf"]
+heic = ["heic", "heif", "hif"]
+# Known non-media extensions: never sniffed. Any other extension (or none) inside a media
+# folder is content-sniffed.
+known_other = ["pdf", "txt", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "rtf",
+               "csv", "vcf", "ics", "apk", "apks", "xapk", "zip", "rar", "7z", "gz", "tar",
+               "json", "xml", "html", "htm", "js", "css", "db", "sqlite", "log", "ini", "cfg",
+               "nomedia", "crypt14", "crypt15", "crypt12", "enc", "torrent", "epub",
+               "ttf", "otf", "srt", "vtt", "lrc", "plist", "thm", "lck", "lock"]
+
+# Category groups: transfer order (lower first, so the first copy of a duplicate lands in
+# the most meaningful folder) and cleanup eligibility (Phase 4).
+#   cleanup = "on"    eligible, ticked by default
+#   cleanup = "off"   eligible, not ticked by default
+#   cleanup = "never" never offered for deletion
+[groups]
+camera            = { priority = 1, cleanup = "on" }
+screenshots       = { priority = 2, cleanup = "on" }
+screen_recordings = { priority = 3, cleanup = "on" }
+whatsapp          = { priority = 4, cleanup = "off" }
+telegram          = { priority = 5, cleanup = "off" }
+pictures          = { priority = 6, cleanup = "never" }
+downloads         = { priority = 7, cleanup = "never" }
+music             = { priority = 8, cleanup = "never" }
+recordings        = { priority = 8, cleanup = "never" }
+other             = { priority = 9, cleanup = "never" }
+
+# ---------------------------------------------------------------------------------------
+# Categories. First match wins.
+# ---------------------------------------------------------------------------------------
+
+# --- iPhone ---------------------------------------------------------------------------
+[[category]]
+key = "ios_camera"
+platform = "ios"
+group = "camera"
+dest = "Camera"
+flatten = true          # 100APPLE, 101APPLE... mean nothing to customers
+patterns = ["DCIM/**"]
+
+# --- Android camera, screenshots, screen recordings ------------------------------------
+[[category]]
+key = "camera"
+group = "camera"
+dest = "Camera"
+patterns = ["DCIM/Camera/**"]
+
+[[category]]
+key = "screenshots"
+group = "screenshots"
+dest = "Screenshots"
+patterns = ["DCIM/Screenshots/**", "Pictures/Screenshots/**"]
+
+[[category]]
+key = "screen_recordings"
+group = "screen_recordings"
+dest = "Screen recordings"
+patterns = ["DCIM/Screen recordings/**", "Movies/Screen recordings/**", "DCIM/ScreenRecorder/**",
+            "Movies/ScreenRecorder/**", "DCIM/Screen Recorder/**"]
+
+# --- WhatsApp Business (before WhatsApp) -----------------------------------------------
+[[category]]
+key = "wab_images"
+group = "whatsapp"
+dest = "WhatsApp Business/Images"
+patterns = ["Android/media/com.whatsapp.w4b/WhatsApp Business/Media/WhatsApp Business Images/**",
+            "WhatsApp Business/Media/WhatsApp Business Images/**"]
+
+[[category]]
+key = "wab_video"
+group = "whatsapp"
+dest = "WhatsApp Business/Video"
+patterns = ["Android/media/com.whatsapp.w4b/WhatsApp Business/Media/WhatsApp Business Video/**",
+            "WhatsApp Business/Media/WhatsApp Business Video/**",
+            "Android/media/com.whatsapp.w4b/WhatsApp Business/Media/WhatsApp Business Video Notes/**",
+            "WhatsApp Business/Media/WhatsApp Business Video Notes/**"]
+
+[[category]]
+key = "wab_gifs"
+group = "whatsapp"
+dest = "WhatsApp Business/GIFs"
+patterns = ["Android/media/com.whatsapp.w4b/WhatsApp Business/Media/WhatsApp Business Animated Gifs/**",
+            "WhatsApp Business/Media/WhatsApp Business Animated Gifs/**"]
+
+[[category]]
+key = "wab_voice"
+group = "whatsapp"
+dest = "WhatsApp Business/Voice notes"
+patterns = ["Android/media/com.whatsapp.w4b/WhatsApp Business/Media/WhatsApp Business Voice Notes/**",
+            "WhatsApp Business/Media/WhatsApp Business Voice Notes/**"]
+
+[[category]]
+key = "wab_audio"
+group = "whatsapp"
+dest = "WhatsApp Business/Audio"
+patterns = ["Android/media/com.whatsapp.w4b/WhatsApp Business/Media/WhatsApp Business Audio/**",
+            "WhatsApp Business/Media/WhatsApp Business Audio/**"]
+
+[[category]]
+key = "wab_documents"
+group = "whatsapp"
+dest = "WhatsApp Business/Documents media"
+patterns = ["Android/media/com.whatsapp.w4b/WhatsApp Business/Media/WhatsApp Business Documents/**",
+            "WhatsApp Business/Media/WhatsApp Business Documents/**"]
+
+[[category]]
+key = "wab_other"
+group = "whatsapp"
+dest = "WhatsApp Business/{sub}"
+patterns = ["Android/media/com.whatsapp.w4b/WhatsApp Business/Media/{sub}/**",
+            "WhatsApp Business/Media/{sub}/**"]
+
+# --- WhatsApp ---------------------------------------------------------------------------
+[[category]]
+key = "wa_images"
+group = "whatsapp"
+dest = "WhatsApp/Images"       # Sent and Private stay as subfolders
+patterns = ["Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Images/**",
+            "WhatsApp/Media/WhatsApp Images/**"]
+
+[[category]]
+key = "wa_video"
+group = "whatsapp"
+dest = "WhatsApp/Video"
+patterns = ["Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Video/**",
+            "WhatsApp/Media/WhatsApp Video/**"]
+
+[[category]]
+key = "wa_video_notes"
+group = "whatsapp"
+dest = "WhatsApp/Video notes"
+patterns = ["Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Video Notes/**",
+            "WhatsApp/Media/WhatsApp Video Notes/**"]
+
+[[category]]
+key = "wa_gifs"
+group = "whatsapp"
+dest = "WhatsApp/GIFs"
+patterns = ["Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Animated Gifs/**",
+            "WhatsApp/Media/WhatsApp Animated Gifs/**"]
+
+[[category]]
+key = "wa_voice"
+group = "whatsapp"
+dest = "WhatsApp/Voice notes"
+patterns = ["Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Voice Notes/**",
+            "WhatsApp/Media/WhatsApp Voice Notes/**"]
+
+[[category]]
+key = "wa_audio"
+group = "whatsapp"
+dest = "WhatsApp/Audio"
+patterns = ["Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Audio/**",
+            "WhatsApp/Media/WhatsApp Audio/**"]
+
+[[category]]
+key = "wa_documents"
+group = "whatsapp"
+dest = "WhatsApp/Documents media"
+patterns = ["Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents/**",
+            "WhatsApp/Media/WhatsApp Documents/**"]
+
+[[category]]
+key = "wa_statuses"
+group = "whatsapp"
+dest = "WhatsApp/Statuses"
+patterns = ["Android/media/com.whatsapp/WhatsApp/Media/.Statuses/**",
+            "WhatsApp/Media/.Statuses/**"]
+
+[[category]]
+key = "wa_stickers"
+group = "whatsapp"
+dest = "WhatsApp/Stickers"
+patterns = ["Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Stickers/**",
+            "WhatsApp/Media/WhatsApp Stickers/**"]
+
+[[category]]
+key = "wa_profile"
+group = "whatsapp"
+dest = "WhatsApp/Profile photos"
+patterns = ["Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Profile Photos/**",
+            "WhatsApp/Media/WhatsApp Profile Photos/**"]
+
+[[category]]
+key = "wa_other"
+group = "whatsapp"
+dest = "WhatsApp/{sub}"
+patterns = ["Android/media/com.whatsapp/WhatsApp/Media/{sub}/**", "WhatsApp/Media/{sub}/**"]
+
+# --- Telegram ----------------------------------------------------------------------------
+[[category]]
+key = "telegram"
+group = "telegram"
+dest = "Telegram"
+patterns = ["Pictures/Telegram/**", "Movies/Telegram/**", "Download/Telegram/**", "Telegram/**",
+            "Android/media/org.telegram.messenger*/Telegram/**",
+            "Android/data/org.telegram.messenger*/files/Telegram/**"]
+
+# --- Other apps --------------------------------------------------------------------------
+[[category]]
+key = "pictures_app"
+group = "pictures"
+dest = "Pictures/{app}"        # Instagram, Messenger, Snapchat, Signal... land here
+patterns = ["Pictures/{app}/**"]
+
+[[category]]
+key = "pictures"
+group = "pictures"
+dest = "Pictures"
+patterns = ["Pictures/**"]
+
+[[category]]
+key = "movies_app"
+group = "pictures"
+dest = "Videos/{app}"
+patterns = ["Movies/{app}/**"]
+
+[[category]]
+key = "movies"
+group = "pictures"
+dest = "Videos"
+patterns = ["Movies/**"]
+
+[[category]]
+key = "dcim_other"
+group = "camera"
+dest = "Camera/{other}"        # 100ANDRO, OpenCamera...
+patterns = ["DCIM/{other}/**"]
+
+[[category]]
+key = "dcim_root"
+group = "camera"
+dest = "Camera"
+patterns = ["DCIM/**"]
+
+[[category]]
+key = "downloads"
+group = "downloads"
+dest = "Downloads"
+patterns = ["Download/**", "Downloads/**"]
+
+[[category]]
+key = "music"
+group = "music"
+dest = "Music"
+patterns = ["Music/**"]
+
+[[category]]
+key = "recordings"
+group = "recordings"
+dest = "Recordings"
+patterns = ["Recordings/**", "Sounds/**", "Call/**"]
+
+# Anything else: Other/<original path>/ (added by the code, no pattern needed).
+
+# ---------------------------------------------------------------------------------------
+# Exclusions (section 7.4). Excluded files are still listed in the scan tree, greyed out,
+# and can be ticked to include.
+# ---------------------------------------------------------------------------------------
+[exclusions]
+pending_prefixes = [".pending-"]
+trashed_prefixes = [".trashed-"]
+statuses_folders = [".Statuses"]
+system_sound_folders = ["Ringtones/**", "Notifications/**", "Alarms/**", "Podcasts/**"]
+cache_segments = ["cache", "caches", "thumbnails", "thumbs", "temp", "tmp"]
+sticker_folders = ["**/WhatsApp Stickers/**", "**/WhatsApp Profile Photos/**",
+                   "**/WhatsApp Business Stickers/**", "**/WhatsApp Business Profile Photos/**"]
+android_data = ["Android/data/**"]
+android_data_allowed = ["Android/data/org.telegram.messenger*/files/Telegram/**"]
+# Folders with a .nomedia file are skipped, except these (real user media in messengers).
+nomedia_allowed = [
+    "**/WhatsApp Images/Sent/**", "**/WhatsApp Images/Private/**",
+    "**/WhatsApp Video/Sent/**", "**/WhatsApp Video/Private/**",
+    "**/WhatsApp Animated Gifs/Sent/**", "**/WhatsApp Documents/Sent/**",
+    "**/WhatsApp Audio/Sent/**", "**/WhatsApp Voice Notes/**", "**/WhatsApp Video Notes/**",
+    "**/WhatsApp Business Images/Sent/**", "**/WhatsApp Business Images/Private/**",
+    "**/WhatsApp Business Video/Sent/**", "**/WhatsApp Business Video/Private/**",
+    "**/WhatsApp Business Animated Gifs/Sent/**", "**/WhatsApp Business Documents/Sent/**",
+    "**/WhatsApp Business Audio/Sent/**", "**/WhatsApp Business Voice Notes/**",
+    "**/WhatsApp Business Video Notes/**",
+    "**/Telegram/**",
+]
+# Small-image rule does not apply to these groups.
+small_image_exempt_groups = ["camera", "whatsapp", "telegram"]
+
+# ---------------------------------------------------------------------------------------
+# Dates in file names (section 11.3). Tried in order. Named groups:
+#   Y M D h m s  (ms optional)  or  unix (seconds since 1970).
+# Patterns without a time (h m s) use 12:00 local time.
+# Matched with re.search against the file name, case-insensitively.
+# ---------------------------------------------------------------------------------------
+[[filename_date]]
+example = "PXL_20261031_194500123.jpg"
+regex = '^PXL_(?P<Y>\d{4})(?P<M>\d{2})(?P<D>\d{2})_(?P<h>\d{2})(?P<m>\d{2})(?P<s>\d{2})(?P<ms>\d{3})'
+
+[[filename_date]]
+example = "IMG_20261031_194500.jpg"
+regex = '^(?:IMG|VID|PANO|MVIMG|BURST)_(?P<Y>\d{4})(?P<M>\d{2})(?P<D>\d{2})_(?P<h>\d{2})(?P<m>\d{2})(?P<s>\d{2})'
+
+[[filename_date]]
+example = "Screenshot_2026-10-31-19-45-00-123_com.app.jpg"
+regex = '^Screenshot_(?P<Y>\d{4})-(?P<M>\d{2})-(?P<D>\d{2})-(?P<h>\d{2})-(?P<m>\d{2})-(?P<s>\d{2})'
+
+[[filename_date]]
+example = "Screenshot_20261031-194500.png"
+regex = '^Screenshot_(?P<Y>\d{4})(?P<M>\d{2})(?P<D>\d{2})[-_](?P<h>\d{2})(?P<m>\d{2})(?P<s>\d{2})'
+
+[[filename_date]]
+example = "Screen_Recording_20261031_194500.mp4"
+regex = '^Screen_Recording_(?P<Y>\d{4})(?P<M>\d{2})(?P<D>\d{2})_(?P<h>\d{2})(?P<m>\d{2})(?P<s>\d{2})'
+
+[[filename_date]]
+example = "IMG-20261031-WA0001.jpg"
+regex = '^(?:IMG|VID|AUD|PTT|STK)-(?P<Y>\d{4})(?P<M>\d{2})(?P<D>\d{2})-WA\d+'
+
+[[filename_date]]
+example = "photo_2026-10-31_19-45-00.jpg"
+regex = '^(?:photo|video)_(?P<Y>\d{4})-(?P<M>\d{2})-(?P<D>\d{2})_(?P<h>\d{2})-(?P<m>\d{2})-(?P<s>\d{2})'
+
+[[filename_date]]
+example = "signal-2026-10-31-194500.jpg"
+regex = '^signal-(?P<Y>\d{4})-(?P<M>\d{2})-(?P<D>\d{2})-(?P<h>\d{2})(?P<m>\d{2})(?P<s>\d{2})'
+
+[[filename_date]]
+example = "RPReplay_Final1793475900.MP4"
+regex = '^RPReplay_Final(?P<unix>\d{9,10})'
+
+[[filename_date]]
+example = "20261031_194500.jpg"
+regex = '^(?P<Y>\d{4})(?P<M>\d{2})(?P<D>\d{2})_(?P<h>\d{2})(?P<m>\d{2})(?P<s>\d{2})'
