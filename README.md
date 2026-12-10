@@ -55,7 +55,7 @@ OpenPhoneBackup disables wireless ADB scanning automatically so Windows Firewall
 
 ### 1. Plug in your phone
 - **Android phones:** Works right away with **no extra drivers**! Unlock your phone, swipe down from the top, tap the USB notification, and choose **File transfer**.
-  - *Want faster backups and direct contacts export?* Click **Setup & Drivers** at the top of OpenPhoneBackup to download Google's official Android Tools (ADB) in one click, and enable **USB debugging** on your phone.
+  - *Want faster backups and automatic contacts export?* Click **Setup & Drivers** at the top of OpenPhoneBackup to download Google's official Android Tools (ADB) in one click, and turn on **USB debugging** (see the [easy guide below](#android-contacts-and-usb-debugging-guide)).
 - **iPhones:** Install the free **Apple Devices** app from the Microsoft Store, or if the Microsoft Store doesn't work on your PC, download the official standalone **[iTunes 64-bit installer from Apple](https://www.apple.com/itunes/download/win64)** (both buttons are built right into **Setup & Drivers**; either one installs Apple's USB driver and you don't need to sign in to iTunes). Then plug in your iPhone, unlock it, and tap **Trust**.
 
 ### 2. Choose where to save & click **Scan phone**
@@ -70,11 +70,44 @@ OpenPhoneBackup disables wireless ADB scanning automatically so Windows Firewall
 ### 4. Review simple options & start
 - Choose **By source** (`Camera/`, `WhatsApp/...`) or **By source, then month** (`Camera/2026-10/...`).
 - Keep **JPG copies of iPhone HEIC photos** ticked if you want standard `.jpg` copies alongside your originals.
-- Tick **Export contacts** if you want the full contacts folder too.
+- Tick **Export contacts** if you want the full contacts folder too (see [how contacts work on Android and iPhone](#android-contacts-and-usb-debugging-guide)).
 - Click **Start backup**. OpenPhoneBackup keeps your PC awake and notifies you with a sound when everything is finished and verified.
 
 ### 5. Done!
 - Click **Open backup folder** to see all your organized photos & videos, **Open contacts folder** for your phone book, or **Open report** for a clean printable summary.
+
+---
+
+## Android Contacts and USB Debugging Guide
+
+- **iPhones:** Contacts export automatically. Just install Apple Devices (or iTunes), tap **Trust** on your iPhone, and enter your iPhone passcode when prompted. No extra settings needed.
+- **Android phones:** Standard **File transfer** mode copies all your photos and videos right away, but Android does not let Windows read the contacts database directly over File transfer. You have **two easy choices**:
+
+### Option A: Export contacts on the phone (no technical settings needed)
+If you prefer not to turn on Developer options, just save a contacts file (`.vcf`) on your phone once and OpenPhoneBackup will pick it up automatically and create all your contact formats (VCF, old-phone VCF, Google/Outlook CSV, Excel, printable PDF, and JSON).
+
+Open the **Contacts** app on your Android phone:
+- **Samsung Galaxy:** Tap the **3 lines (Menu)** at the top left -> **Manage contacts** -> **Export contacts** -> choose **Internal storage** -> tap **Export**.
+- **Google Contacts (Pixel, Motorola, Nokia, Sony, Xiaomi, most Androids):** Tap **Organize** (or **Fix & manage**) at the bottom -> **Export to file** -> pick your account(s) -> tap **Save**.
+- **Other Android phones:** Open **Contacts** -> tap the **3 dots** or **Settings** icon -> **Import/Export** -> **Export to `.vcf` file** (save it to **Downloads**, **Documents**, or your main internal storage).
+
+OpenPhoneBackup automatically checks your phone's main storage, `Downloads`, and `Documents` for the newest `.vcf` file. If you already ran the backup before exporting the file, just click **Look for contacts file** on the Done screen.
+
+### Option B: Turn on Developer options and USB debugging (automatic contacts + faster backups)
+Turning on USB debugging is completely safe, lets OpenPhoneBackup export Android contacts automatically, and makes photo and video transfers noticeably faster. You can switch it right back off when you're done.
+
+1. In OpenPhoneBackup, click **Setup & Drivers** at the top and click **Download Android Tools (ADB)**.
+2. On your Android phone, open **Settings** and find your phone brand below:
+   - **Samsung Galaxy:** Tap **About phone** -> **Software information** -> tap **Build number** 7 times.
+   - **Google Pixel / Motorola / Nokia / most Androids:** Tap **About phone** -> scroll to the bottom -> tap **Build number** 7 times.
+   - **Xiaomi / Redmi / POCO:** Tap **About phone** -> tap **OS version** (HyperOS) or **MIUI version** 7 times.
+   - **OnePlus / OPPO / Realme:** Tap **About device** -> **Version** -> tap **Version number** (or **Build number**) 7 times.
+3. Enter your phone's unlock PIN or pattern if asked. You will see a short message saying *"You are now a developer!"*.
+4. Go back to the main **Settings** screen and open **Developer options** (usually at the very bottom of Settings, or inside **System** or **Additional settings**).
+5. Scroll down, switch **USB debugging** ON, and tap **OK**.
+6. Plug your phone into your PC. When a pop-up asks **"Allow USB debugging?"**, tap **Allow**.
+
+*(When your backup is finished, you can open **Developer options** again and switch **USB debugging** back OFF at any time.)*
 
 ---
 
