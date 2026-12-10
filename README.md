@@ -13,17 +13,17 @@
 
 ## Why OpenPhoneBackup?
 
-Copying photos off a phone with Windows Explorer is slow, messy, and fragile — folders are scattered everywhere, original dates disappear, iPhone `.HEIC` photos won't open on older PCs, and one loose cable forces you to start all over again.
+Copying photos off a phone with Windows Explorer is slow, messy, and fragile. Folders are scattered everywhere, original dates disappear, iPhone `.HEIC` photos won't open on older PCs, and one loose cable forces you to start all over again.
 
 **OpenPhoneBackup fixes all of that:**
 
-- **Organized automatically** — sorts your files into clean folders (`Camera`, `Screenshots`, `WhatsApp`, `Telegram`, `Downloads`, etc.) while keeping the original dates taken.
-- **Every single file verified** — checks every copied photo and video on your PC so nothing is half-copied or corrupted.
-- **Survives bumped cables** — if the USB cable comes loose, the screen locks, or the backup drive fills up, it pauses safely and continues right where it left off.
-- **Skips exact duplicates** — saves space by copying identical files once.
-- **iPhone HEIC → JPG copies** — keeps your original `.HEIC` files untouched AND creates ready-to-view `.jpg` copies in a separate `JPG copies` folder.
-- **Contacts in every format at once** — exports contacts as `contacts.vcf` (Android/iPhone/Google), `contacts_old-phones.vcf` (classic phones & car kits), Google & Outlook CSVs, Excel (`.xlsx`), a printable A–Z PDF phone book, and JSON — with full support for international characters (Polish, Irish, German, French, Spanish, and more).
-- **100% read-only & offline** — never deletes, renames, or installs anything on your phone, and your personal data never leaves your PC.
+- **Organized automatically:** Sorts your files into clean folders (`Camera`, `Screenshots`, `WhatsApp`, `Telegram`, `Downloads`, etc.) while keeping the original dates taken.
+- **Every single file verified:** Checks every copied photo and video on your PC so nothing is half-copied or corrupted.
+- **Survives bumped cables:** If the USB cable comes loose, the screen locks, or the backup drive fills up, it pauses safely and continues right where it left off.
+- **Skips exact duplicates:** Saves space by copying identical files once.
+- **iPhone HEIC to JPG copies:** Keeps your original `.HEIC` files untouched and creates ready-to-view `.jpg` copies in a separate `JPG copies` folder.
+- **Contacts in every format at once:** Exports contacts as `contacts.vcf` (Android/iPhone/Google), `contacts_old-phones.vcf` (classic phones & car kits), Google & Outlook CSVs, Excel (`.xlsx`), a printable A-Z PDF phone book, and JSON, with full support for international characters (Polish, Irish, German, French, Spanish, and more).
+- **100% read-only & offline:** Never deletes, renames, or installs anything on your phone, and your personal data never leaves your PC.
 
 > **Early Release Notice (`v0.1.0`):** OpenPhoneBackup is currently in early beta (`v0.1.0`). It is strictly read-only on phones (it never deletes or modifies files on your device), and we welcome real-world feedback and bug reports on GitHub!
 
@@ -47,7 +47,7 @@ To run it safely:
 
 ### Seeing a Windows Firewall pop-up for `adb.exe`?
 
-OpenPhoneBackup disables wireless ADB scanning automatically so Windows Firewall shouldn't normally pop up. If your firewall ever asks about `adb.exe` anyway, **you can safely click Cancel / Deny** — OpenPhoneBackup only communicates over your USB cable, so USB backups work completely fine either way.
+OpenPhoneBackup disables wireless ADB scanning automatically so Windows Firewall shouldn't normally pop up. If your firewall ever asks about `adb.exe` anyway, **you can safely click Cancel or Deny**. OpenPhoneBackup only communicates over your USB cable, so USB backups work completely fine either way.
 
 ---
 
@@ -56,7 +56,7 @@ OpenPhoneBackup disables wireless ADB scanning automatically so Windows Firewall
 ### 1. Plug in your phone
 - **Android phones:** Works right away with **no extra drivers**! Unlock your phone, swipe down from the top, tap the USB notification, and choose **File transfer**.
   - *Want faster backups and direct contacts export?* Click **Setup & Drivers** at the top of OpenPhoneBackup to download Google's official Android Tools (ADB) in one click, and enable **USB debugging** on your phone.
-- **iPhones:** Install the free **Apple Devices** app from the Microsoft Store — OR if the Microsoft Store doesn't work on your PC, download the official standalone **[iTunes 64-bit installer from Apple](https://www.apple.com/itunes/download/win64)** (both buttons are built right into **Setup & Drivers**; either one installs Apple's USB driver and you don't need to sign in to iTunes). Then plug in your iPhone, unlock it, and tap **Trust**.
+- **iPhones:** Install the free **Apple Devices** app from the Microsoft Store, or if the Microsoft Store doesn't work on your PC, download the official standalone **[iTunes 64-bit installer from Apple](https://www.apple.com/itunes/download/win64)** (both buttons are built right into **Setup & Drivers**; either one installs Apple's USB driver and you don't need to sign in to iTunes). Then plug in your iPhone, unlock it, and tap **Trust**.
 
 ### 2. Choose where to save & click **Scan phone**
 - Pick your backup folder (an external USB drive or a folder on your PC).
@@ -71,7 +71,7 @@ OpenPhoneBackup disables wireless ADB scanning automatically so Windows Firewall
 - Choose **By source** (`Camera/`, `WhatsApp/...`) or **By source, then month** (`Camera/2026-10/...`).
 - Keep **JPG copies of iPhone HEIC photos** ticked if you want standard `.jpg` copies alongside your originals.
 - Tick **Export contacts** if you want the full contacts folder too.
-- Click **Start backup** — OpenPhoneBackup keeps your PC awake and notifies you with a sound when everything is finished and verified.
+- Click **Start backup**. OpenPhoneBackup keeps your PC awake and notifies you with a sound when everything is finished and verified.
 
 ### 5. Done!
 - Click **Open backup folder** to see all your organized photos & videos, **Open contacts folder** for your phone book, or **Open report** for a clean printable summary.
@@ -90,7 +90,7 @@ OpenPhoneBackup was originally designed for a busy phone repair bench:
 
 ---
 
-## Free Forever — Support Our Little Repair Shop
+## Free Forever: Support Our Little Repair Shop
 
 OpenPhoneBackup is **100% free** for both **private/personal** use and **commercial use** (including other phone repair shops!). No paywalls, no file limits, no watermarks, no subscriptions.
 
@@ -109,10 +109,10 @@ If this tool saved your family photos or helped your repair bench save time, ple
 
 OpenPhoneBackup wouldn't exist without the incredible work of open-source developers around the world. A huge thank you to:
 
-- **Phil Harvey** for **[ExifTool](https://exiftool.org)** — the gold standard for accurately reading photo and video dates without touching a single byte of your original files.
-- **DoronZ & contributors** for **[pymobiledevice3](https://github.com/doronz88/pymobiledevice3)** and **pyiosbackup** — making reliable, read-only iPhone access possible on Windows.
-- **The Qt Company** for **[PySide6 (Qt for Python)](https://www.qt.io/qt-for-python)** — powering the clean desktop interface and printable PDF phone book.
-- **Alexander Piskun, Struktur AG & the Pillow team** for **[pillow-heif](https://github.com/bigcat88/pillow_heif)** (`libheif` / `libde265`) and **[Pillow](https://python-pillow.org)** — turning iPhone HEIC photos into crisp JPG copies with accurate orientation and color profiles.
+- **Phil Harvey** for **[ExifTool](https://exiftool.org)**: the gold standard for accurately reading photo and video dates without touching a single byte of your original files.
+- **DoronZ & contributors** for **[pymobiledevice3](https://github.com/doronz88/pymobiledevice3)** and **pyiosbackup**: making reliable, read-only iPhone access possible on Windows.
+- **The Qt Company** for **[PySide6 (Qt for Python)](https://www.qt.io/qt-for-python)**: powering the clean desktop interface and printable PDF phone book.
+- **Alexander Piskun, Struktur AG & the Pillow team** for **[pillow-heif](https://github.com/bigcat88/pillow_heif)** (`libheif` / `libde265`) and **[Pillow](https://python-pillow.org)**: turning iPhone HEIC photos into crisp JPG copies with accurate orientation and color profiles.
 - **The maintainers of** **[adbutils](https://github.com/openatx/adbutils)**, **[comtypes](https://github.com/enthought/comtypes)**, **[pywin32](https://github.com/mhammond/pywin32)**, **[vobject](https://github.com/py-vobject/vobject)**, **[openpyxl](https://openpyxl.readthedocs.io)**, and **[PyInstaller](https://pyinstaller.org)**.
 
 Full licence details are in [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
@@ -158,4 +158,4 @@ This builds `dist\OpenPhoneBackup\OpenPhoneBackup.exe`, `dist\OpenPhoneBackup-0.
 
 ## Licence
 
-OpenPhoneBackup is free software licensed under the **GNU General Public License v3.0 or later (`GPL-3.0-or-later`)** — see [LICENSE](LICENSE).
+OpenPhoneBackup is free software licensed under the **GNU General Public License v3.0 or later (`GPL-3.0-or-later`)**. See [LICENSE](LICENSE).
