@@ -174,12 +174,12 @@ EXCLUSION_REASONS = {
 
 CHECK_APPLE_OK = "Apple Mobile Device Service is installed (ready for iPhones)."
 CHECK_APPLE_MISSING = (
-    "Apple Mobile Device Service not found (optional — only needed for iPhones). "
+    "Apple Mobile Device Service not found (optional, only needed for iPhones). "
     "Install <b>Apple Devices</b> or standalone <b>iTunes</b> below."
 )
 CHECK_ADB_OK = "Android fast mode (ADB) is ready."
 CHECK_ADB_NOT_DOWNLOADED = (
-    "Android fast mode (ADB) is not downloaded yet (optional — standard File transfer works "
+    "Android fast mode (ADB) is not downloaded yet (optional; standard File transfer works "
     "without it). Click <b>Download Android Tools</b> below for faster Android backups &amp; contacts."
 )
 CHECK_ADB_FAIL = "Android tools (ADB) could not start. Standard File transfer mode still works."

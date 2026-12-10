@@ -37,10 +37,10 @@ class SettingsDialog(QDialog):
         lay.setSpacing(12)
 
         # General & Workshop Mode
-        gen_box = QGroupBox("General & Workshop mode")
+        gen_box = QGroupBox("General && Workshop mode")
         gen_form = QFormLayout(gen_box)
         self.output = QLineEdit(settings.output_root)
-        self.workshop = QCheckBox("Repair shop / Workshop mode (always show Ticket no. & Customer name)")
+        self.workshop = QCheckBox("Repair shop / Workshop mode (always show Ticket no. && Customer name)")
         self.workshop.setChecked(settings.workshop_mode)
         self.shop_name = QLineEdit(settings.shop_name)
         self.shop_name.setPlaceholderText("optional — shown as heading on backup reports (e.g. e-Doctor)")

@@ -65,8 +65,9 @@ class AboutDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setWindowTitle(f"About {APP_NAME}")
-        self.setMinimumWidth(600)
+        self.setMinimumWidth(640)
         lay = QVBoxLayout(self)
+        lay.setContentsMargins(16, 14, 16, 14)
         lay.setSpacing(14)
 
         # Header with app icon, name, version
@@ -89,7 +90,7 @@ class AboutDialog(QDialog):
         sub_lbl = QLabel("Safe, verified phone photo, video, and contacts backup for Windows.")
         set_role(sub_lbl, muted=True)
         lic_lbl = QLabel(
-            f"<b>100% Free &amp; Open Source ({LICENSE_NAME})</b> — free for both personal home "
+            f"<b>100% Free &amp; Open Source ({LICENSE_NAME})</b>: free for both personal home "
             f"backups and commercial use in repair shops. Your files never leave your PC."
         )
         lic_lbl.setWordWrap(True)
@@ -117,7 +118,7 @@ class AboutDialog(QDialog):
         story = QLabel(
             "This tool was originally built for our own repair bench and shared free with the world. "
             "If it saved your photos or made your repair shop's day easier, please consider leaving us "
-            "a quick <b>Google Review</b> — it doesn't cost anything, takes 30 seconds, and genuinely "
+            "a quick <b>Google Review</b>. It doesn't cost anything, takes 30 seconds, and genuinely "
             "helps our little repair shop keep the lights on!"
         )
         story.setWordWrap(True)
@@ -169,7 +170,7 @@ class AboutDialog(QDialog):
 
         # Footer buttons
         bottom = QHBoxLayout()
-        lic_btn = QPushButton("Open-Source Credits & Licences")
+        lic_btn = QPushButton("Open-Source Credits && Licences")
         lic_btn.clicked.connect(lambda: LicencesDialog(self).exec())
         bottom.addWidget(lic_btn)
         bottom.addStretch(1)
@@ -177,3 +178,9 @@ class AboutDialog(QDialog):
         close_btn.clicked.connect(self.accept)
         bottom.addWidget(close_btn)
         lay.addLayout(bottom)
+        lay.activate()
+        w = max(self.minimumWidth(), lay.sizeHint().width())
+        h = lay.totalHeightForWidth(w) if lay.hasHeightForWidth() else lay.sizeHint().height()
+        if h > 0:
+            self.setMinimumHeight(h)
+            self.resize(w, h)

@@ -33,7 +33,7 @@ class OptionsPage(QWidget):
         lay.setSpacing(10)
 
         # --- Essential Options (simple & clear for every user) ---
-        box = QGroupBox("Folder organisation & photo format")
+        box = QGroupBox("Folder organisation && photo format")
         b = QVBoxLayout(box)
         self.by_source = QRadioButton("By source (Camera, WhatsApp, Screenshots...)")
         self.by_month = QRadioButton("By source, then month (Camera/2026-10/...)")
@@ -71,7 +71,7 @@ class OptionsPage(QWidget):
         adv_lay.setContentsMargins(0, 0, 0, 0)
         adv_lay.setSpacing(8)
 
-        box = QGroupBox("File naming & verification")
+        box = QGroupBox("File naming && verification")
         b = QVBoxLayout(box)
         self.rename = QCheckBox("Rename files to the date taken (2026-10-31_19-45-00_IMG_1234.HEIC)")
         b.addWidget(self.rename)

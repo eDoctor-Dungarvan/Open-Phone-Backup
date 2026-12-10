@@ -87,18 +87,19 @@ class ChecksDialog(QDialog):
         self._cancel_dl = threading.Event()
         self._workers: list[Worker] = []
 
-        self.setWindowTitle(f"{APP_NAME} — Setup & Drivers")
-        self.setMinimumWidth(620)
+        self.setWindowTitle(f"{APP_NAME} - Setup & Drivers")
+        self.setMinimumWidth(680)
         lay = QVBoxLayout(self)
+        lay.setContentsMargins(16, 14, 16, 14)
         lay.setSpacing(12)
 
-        intro = QLabel(
-            "<b>Quick PC check</b> — Android phones work immediately over standard File transfer (MTP) "
+        self._intro = QLabel(
+            "<b>Quick PC check:</b> Android phones work immediately over standard File transfer (MTP) "
             "with no extra drivers. Optional tools below enable fast Android mode (ADB) and full iPhone backups."
         )
-        intro.setWordWrap(True)
-        intro.setTextFormat(Qt.TextFormat.RichText)
-        lay.addWidget(intro)
+        self._intro.setWordWrap(True)
+        self._intro.setTextFormat(Qt.TextFormat.RichText)
+        lay.addWidget(self._intro)
 
         self.status_box = QFrame()
         set_role(self.status_box, card=True)
@@ -112,10 +113,11 @@ class ChecksDialog(QDialog):
 
         # 1-click helper action buttons
         actions = QFrame()
+        self.actions_box = actions
         set_role(actions, card=True)
         act_lay = QVBoxLayout(actions)
         act_lay.setContentsMargins(14, 12, 14, 12)
-        act_lay.setSpacing(8)
+        act_lay.setSpacing(10)
         act_title = QLabel("Optional 1-click downloads & drivers")
         set_role(act_title, subheading=True)
         act_lay.addWidget(act_title)
@@ -129,46 +131,49 @@ class ChecksDialog(QDialog):
         act_lay.addLayout(row1)
 
         row_apple = QHBoxLayout()
+        row_apple.setSpacing(8)
         self.apple_btn = QPushButton("Install Apple Devices (Microsoft Store)")
         self.apple_btn.setToolTip("Recommended on Windows 10/11: opens Apple Devices in the Microsoft Store.")
         self.apple_btn.clicked.connect(tools_setup.open_apple_devices_store)
         self.itunes_btn = QPushButton("Download iTunes 64-bit (no Store needed)")
         self.itunes_btn.setToolTip(
-            "Direct official standalone installer from apple.com — use if Microsoft Store isn't available."
+            "Direct official standalone installer from apple.com (use if Microsoft Store isn't available)."
         )
         self.itunes_btn.clicked.connect(lambda: tools_setup.open_url(tools_setup.ITUNES_WIN64_URL))
         row_apple.addWidget(self.apple_btn)
         row_apple.addWidget(self.itunes_btn)
+        row_apple.addStretch(1)
         act_lay.addLayout(row_apple)
 
-        apple_note = QLabel(
+        self._apple_note = QLabel(
             "<b>For iPhones:</b> Install either <b>Apple Devices</b> or standalone <b>iTunes</b> "
-            "(either one installs Apple's USB driver — you don't need to open iTunes or sign in to Apple ID), "
+            "(either one installs Apple's USB driver, and you don't need to open iTunes or sign in to Apple ID), "
             "then click <b>Re-check</b>."
         )
-        apple_note.setTextFormat(Qt.TextFormat.RichText)
-        apple_note.setWordWrap(True)
-        set_role(apple_note, muted=True)
-        act_lay.addWidget(apple_note)
+        self._apple_note.setTextFormat(Qt.TextFormat.RichText)
+        self._apple_note.setWordWrap(True)
+        set_role(self._apple_note, muted=True)
+        act_lay.addWidget(self._apple_note)
 
         row2 = QHBoxLayout()
+        row2.setSpacing(8)
         sam_btn = QPushButton("Samsung USB Driver page")
         sam_btn.clicked.connect(lambda: tools_setup.open_url(tools_setup.SAMSUNG_DRIVER_URL))
         goo_btn = QPushButton("Google USB Driver page")
         goo_btn.clicked.connect(lambda: tools_setup.open_url(tools_setup.GOOGLE_DRIVER_URL))
-        driver_note = QLabel(
+        self._driver_note = QLabel(
             "Android USB drivers are only needed if Windows shows a driver warning in USB debugging mode. "
-            "OpenPhoneBackup only talks to phones over USB — if a firewall pop-up ever appears for "
+            "OpenPhoneBackup only talks to phones over USB: if a firewall pop-up ever appears for "
             "<b>adb.exe</b>, you can safely click <b>Cancel</b> (or Allow); USB backups work either way."
         )
-        driver_note.setTextFormat(Qt.TextFormat.RichText)
-        driver_note.setWordWrap(True)
-        set_role(driver_note, muted=True)
+        self._driver_note.setTextFormat(Qt.TextFormat.RichText)
+        self._driver_note.setWordWrap(True)
+        set_role(self._driver_note, muted=True)
         row2.addWidget(sam_btn)
         row2.addWidget(goo_btn)
         row2.addStretch(1)
         act_lay.addLayout(row2)
-        act_lay.addWidget(driver_note)
+        act_lay.addWidget(self._driver_note)
 
         self.dl_bar = QProgressBar()
         self.dl_bar.setRange(0, 100)
@@ -195,7 +200,43 @@ class ChecksDialog(QDialog):
         self.done_signal.connect(self._show)
         self.dl_progress.connect(self._on_dl_progress)
         self.dl_done.connect(self._on_dl_done)
+        self._fit_height()
         self._start_check()
+
+    def _fit_height(self) -> None:
+        """Grow the dialog to the exact height-for-width needed so wrapped labels
+        and buttons are never vertically squished when check results load."""
+        lay = self.layout()
+        if lay is None:
+            return
+        for w in (self.text, self.status_box, self.dl_status, self.dl_bar):
+            w.updateGeometry()
+        for sub in (self.status_box.layout(), self.actions_box.layout(), lay):
+            if sub is not None:
+                sub.invalidate()
+        lay.activate()
+        width = max(self.width(), self.minimumWidth(), lay.sizeHint().width())
+        outer_w = max(240, width - 36)
+        inner_w = max(200, width - 64)
+        for lbl, w_avail in (
+            (self._intro, outer_w),
+            (self.text, inner_w),
+            (self._apple_note, inner_w),
+            (self._driver_note, inner_w),
+        ):
+            lbl.setMinimumHeight(0)
+            lbl.setMinimumHeight(lbl.heightForWidth(w_avail) if lbl.hasHeightForWidth()
+                                 else lbl.sizeHint().height())
+        for box in (self.status_box, self.actions_box):
+            box.updateGeometry()
+            if box.layout() is not None:
+                box.layout().invalidate()
+        lay.invalidate()
+        lay.activate()
+        h = lay.totalHeightForWidth(width) if lay.hasHeightForWidth() else lay.sizeHint().height()
+        if h > 0:
+            self.setMinimumHeight(h)
+            self.resize(width, max(self.height(), h))
 
     def _spawn(self, fn, name: str) -> Worker:
         w = Worker(fn, name, self)
@@ -225,6 +266,7 @@ class ChecksDialog(QDialog):
         self.text.setText("".join(rows))
         adb_ok = by_id.get("adb", {}).get("ok", False)
         self.adb_btn.setText("Re-download Android Tools (ADB)" if adb_ok else "Download Android Tools (ADB, ~8 MB)")
+        self._fit_height()
 
     def _download_adb(self) -> None:
         self._cancel_dl.clear()
@@ -234,6 +276,7 @@ class ChecksDialog(QDialog):
         self.dl_bar.show()
         self.dl_status.setText("Downloading official Android Platform Tools from Google...")
         self.dl_status.show()
+        self._fit_height()
 
         def work() -> None:
             try:
@@ -264,6 +307,7 @@ class ChecksDialog(QDialog):
         self.recheck_btn.setEnabled(True)
         self.dl_bar.hide()
         self.dl_status.setText(msg)
+        self._fit_height()
         if ok:
             self._start_check()
 

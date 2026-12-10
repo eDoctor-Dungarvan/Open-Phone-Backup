@@ -73,7 +73,7 @@ class MainWindow(QMainWindow):
         header.addWidget(title)
         header.addStretch(1)
 
-        checks = QPushButton("Setup & Drivers")
+        checks = QPushButton("Setup && Drivers")
         checks.clicked.connect(self._checks)
         settings_btn = QPushButton("Settings")
         settings_btn.clicked.connect(self._settings)
